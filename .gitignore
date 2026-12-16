@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Environment and security
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Logs and temporary files
+*.log
+*.bak
+uploads/
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
