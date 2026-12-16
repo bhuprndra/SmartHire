@@ -1,114 +1,550 @@
-# SmartHire — Recruitment & Assessment Management
+# SmartHire – Intelligent Recruitment & Assessment Platform
 
-SmartHire is a React/TypeScript and FastAPI application for managing recruitment from job posting through resume screening, technical assessments, interviews and final human decisions. It uses SQLite and role-protected JWT authentication.
+SmartHire is a full-stack recruitment management platform designed to simplify and automate the hiring process. It integrates resume screening, job applications, technical assessments, interview management, candidate evaluation, and performance analytics into a single platform.
 
-## What changed
+The system provides three dedicated portals for Candidates, Administrators, and Interviewers, ensuring a structured, transparent, and efficient recruitment process.
 
-- Consolidated the supplied project into one integrated frontend and one backend. Removed the duplicate `FND` frontend, bundled dependencies, build outputs, cache files, legacy scripts, Git history, database backups and local secrets.
-- Redesigned the interface with responsive navigation, a navy/blue visual system, clearer tables, readable forms and accessible, labeled charts. No external charting service or dependency is required.
-- Candidate analytics: charts of the signed-in candidate's own application stages, scores by application, selected application progress, and recorded resume, assessment, combined and interview scores. Missing scores are explicitly shown as “Not scored.”
-- Admin analytics: application pipeline chart, candidate search and selector, per-candidate application comparisons, per-application scores and question-level assessment results.
-- Fixed missing PDF/multipart installation dependencies, login via a seeded candidate's email, assessment resume with exact answered question IDs, persistence of application form details, expired assessment availability, and administrator interview list names. Candidate-owned endpoints remain protected on the server.
-- Preserved PDF resume upload/download, job management, timed assessments, review workflow, Google Meet links, interviewer feedback and final decisions.
+## Tech Stack
 
-## Requirements
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 
-- Python 3.11+ (Python 3.13 used for verification)
-- Node.js 22.12+ (or Node.js 20.19+) and npm, as required by the retained Vite version
-- Windows PowerShell or a standard Linux/macOS terminal
+## Problem Statement
 
-## Run the project (Windows PowerShell)
+Traditional recruitment processes often involve manual resume screening, repetitive candidate evaluation, disconnected assessment platforms, and inefficient interview management.
 
-Extract the ZIP. Open the `SmartHire` directory in VS Code. Use two terminals.
+These challenges increase recruitment time and make it difficult for organizations to evaluate candidates consistently.
 
-### Terminal 1 — backend
+SmartHire addresses these problems by providing a centralized recruitment platform with automated screening, structured assessments, graphical analytics, and role-based recruitment management.
 
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe setup_local.py --demo
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+## Key Features
+
+- Automated resume screening and skill matching
+- PDF resume text extraction
+- Role-based authentication and authorization
+- Realistic job listings and detailed job descriptions
+- Job search and filtering
+- Online technical assessments
+- Automated answer evaluation
+- Candidate-specific performance analytics
+- Recruitment pipeline visualization
+- Interview scheduling and management
+- Candidate application tracking
+- Final hiring decision management
+- Recruitment audit logs
+- Responsive and user-friendly interface
+
+## User Portals
+
+### 1. Candidate Portal
+
+The candidate portal allows job seekers to explore opportunities, submit applications, complete assessments, and monitor their recruitment progress.
+
+Features:
+
+- Candidate registration and secure login
+- Browse available job opportunities
+- Search and filter jobs
+- View job descriptions and eligibility requirements
+- Upload resumes in PDF format
+- Submit education, experience, and project details
+- Participate in timed technical assessments
+- Resume incomplete assessments
+- Track application status
+- View scheduled interviews
+- Monitor individual performance through graphs
+- Compare performance across multiple job applications
+
+### 2. Admin Portal
+
+The admin portal provides centralized control over recruitment activities and candidate evaluation.
+
+Features:
+
+- Create and manage job postings
+- Define job requirements and required skills
+- Configure technical assessment questions
+- Manage candidate applications
+- Review resume screening results
+- Analyze technical assessment performance
+- Search candidates by name or email
+- View individual candidate performance graphs
+- Monitor the recruitment pipeline
+- Schedule interviews and assign interviewers
+- Review interviewer feedback
+- Manage final hiring decisions
+- Access recruitment audit records
+
+### 3. Interviewer Portal
+
+The interviewer portal helps technical interviewers evaluate assigned candidates efficiently.
+
+Features:
+
+- Secure interviewer login
+- View assigned interviews
+- Access candidate information
+- Review resumes and assessment results
+- Join scheduled interviews through meeting links
+- Submit interview scores
+- Provide feedback and recommendations
+
+## System Architecture
+
+```text
+                     +---------------------+
+                     |  SmartHire Platform |
+                     +---------------------+
+                       /        |        \
+                      v         v         v
+      +----------------+ +--------------+ +--------------------+
+      | Candidate      | | Admin        | | Interviewer        |
+      | Portal         | | Portal       | | Portal             |
+      +----------------+ +--------------+ +--------------------+
+                       \        |        /
+                        v       v       v
+                 +------------------------------+
+                 | React & TypeScript Frontend  |
+                 +------------------------------+
+                                |
+                                v
+                 +------------------------------+
+                 |       FastAPI REST API       |
+                 +------------------------------+
+                                |
+                                v
+                 +------------------------------+
+                 | Auth & Authorization         |
+                 +------------------------------+
+                                |
+                                v
+                 +------------------------------+
+                 | Recruitment Management       |
+                 | Services                     |
+                 +------------------------------+
+                 /        |           |          \
+                v         v           v           v
+      +-----------+ +-----------+ +-----------+ +-----------+
+      | Resume    | | Assessment| | Interview | | Candidate |
+      | Screening | | Evaluation| | Mgmt      | | Analytics |
+      +-----------+ +-----------+ +-----------+ +-----------+
+                 \        |           |          /
+                  v       v           v         v
+                 +------------------------------+
+                 |       SQLite Database        |
+                 +------------------------------+
 ```
 
-The first `--demo` setup generates a unique JWT secret, a local SQLite database, two fictional candidates, two jobs, two questions per job, an admin account and an interviewer account. It calculates resume scores using the actual screening logic, not invented chart numbers. The script prints the four generated demo usernames and passwords. You can also find them in `backend/data/Input_Data.json` (private local data; do not publish). Use those credentials to log in. Do not rerun `--demo` after the initial setup; existing files are deliberately protected.
+## Recruitment Workflow
 
-For later runs, start Uvicorn directly. For a clean workspace without demo accounts, run `setup_local.py --create-admin your_admin_name --create-interviewer your_interviewer_name` instead of `--demo`; the script prompts for private passwords. Candidates can register through the login screen.
-
-Backend API: http://127.0.0.1:8000
-
-Interactive API docs: http://127.0.0.1:8000/docs
-
-### Terminal 2 — frontend
-
-```powershell
-cd frontend
-npm.cmd ci
-npm.cmd run build
-npm.cmd run dev
+```text
+  +------------------------+
+  | Candidate Registration |
+  +------------------------+
+              |
+              v
+  +------------------------+
+  |      Browse Jobs       |
+  +------------------------+
+              |
+              v
+  +------------------------+
+  |   Submit Application   |
+  |    & Upload Resume     |
+  +------------------------+
+              |
+              v
+  +------------------------+
+  |    Resume Screening    |
+  +------------------------+
+              |
+              v
+  +------------------------+     No     +------------------------+
+  |  Screening Qualified?  | ---------> |     Manual Review      |
+  +------------------------+            +------------------------+
+              | Yes                       | Approved     | Rejected
+              |<--------------------------+              |
+              v                                          v
+  +------------------------+                   +------------------------+
+  |  Technical Assessment  |                   |  Application Rejected  |
+  +------------------------+                   +------------------------+
+              |                                          ^
+              v                                          |
+  +------------------------+                             |
+  |  Automated Evaluation  |                             |
+  |     & Admin Review     |                             |
+  +------------------------+                             |
+              |                                          |
+              v                                          |
+  +------------------------+     No                      |
+  |      Shortlisted?      | ----------------------------+
+  +------------------------+                             |
+              | Yes                                      |
+              v                                          |
+  +------------------------+                             |
+  |  Technical Interview   |                             |
+  | & Interviewer Feedback |                             |
+  +------------------------+                             |
+              |                                          |
+              v                                          |
+  +------------------------+     Rejected                |
+  | Final Hiring Decision  | ----------------------------+
+  +------------------------+
+              | Selected
+              v
+  +------------------------+
+  |        Selected        |
+  +------------------------+
 ```
 
-Open the URL shown by Vite (normally http://localhost:5173). If your backend runs on a different port, copy `frontend/.env.example` to `frontend/.env` and change `VITE_API_BASE_URL` before starting Vite. Never put secrets in frontend environment variables.
+## Resume Screening and Evaluation
 
-On Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python` and `npm.cmd` with `npm`.
+SmartHire uses automated text processing and explainable scoring techniques to evaluate candidate resumes and technical assessment responses.
 
-## Demo walkthrough
+### Resume Screening
 
-1. Log in as `demo_candidate`. Review the personal analytics and the scored Python Developer application. The score for the other candidate is not shown.
-2. Open **My applications → View → Start / resume assessment**. Answer the questions; you can leave and resume without losing already-submitted answers. The timer continues while away.
-3. Open **Open jobs** to apply to a second position with a text-based PDF (1–15 pages, at most 5 MB). Application details are saved for reviewers; screening uses the extracted PDF and experience.
-4. Sign out and log in as `demo_admin`. Open **Overview** or **Candidates**, select a candidate, and review that person's chart. Open **Review application** for score breakdown, answer-level scores and supporting evidence. Review and approve an eligible application for interview.
-5. Schedule an interview using the assigned interviewer and a real Google Meet link that you create. Log in as `demo_interviewer` to see only assigned interviews and submit feedback.
-6. Return as admin to record a final decision. The candidate's application and scores update on refresh.
+The resume screening module extracts text from uploaded PDF resumes and compares candidate skills and experience with job requirements.
 
-## Project structure
+| Evaluation Parameter | Weight |
+|----------------------|--------|
+| Required Skill Matching | 70% |
+| Preferred Skill Matching | 15% |
+| Relevant Experience | 15% |
 
+### Technical Assessment Evaluation
+
+Candidate answers are evaluated against reference answers and predefined evaluation keywords.
+
+| Evaluation Technique | Weight |
+|----------------------|--------|
+| Cosine Similarity | 65% |
+| Rubric Keyword Coverage | 35% |
+
+### Combined Candidate Score
+
+The sample jobs calculate the combined candidate score using the following weights:
+
+```text
+Combined Score = (Resume Score × 0.60)
+               + (Assessment Score × 0.40)
 ```
+
+Scoring weights can be configured according to job requirements.
+
+The current implementation uses lexical similarity and keyword-based evaluation rather than a trained machine learning model. Final hiring decisions remain under human control.
+
+## Dashboard and Analytics
+
+SmartHire provides graphical dashboards based on actual candidate applications and assessment records.
+
+### Candidate Analytics
+
+- Resume screening score
+- Technical assessment score
+- Combined candidate score
+- Interview performance
+- Assessment completion progress
+- Application status distribution
+- Performance comparison across applications
+
+### Admin Analytics
+
+- Recruitment pipeline distribution
+- Individual candidate performance
+- Candidate application comparison
+- Resume and assessment score breakdown
+- Question-level assessment performance
+- Interview score analysis
+
+## Available Job Roles
+
+The platform includes realistic demonstration job opportunities with detailed responsibilities, eligibility criteria, technical skills, and role-specific assessments.
+
+| Job Role | Location | Employment Type |
+|----------|----------|-----------------|
+| Applied AI Engineer Intern | Bengaluru | Internship |
+| Python Backend Developer | Bengaluru | Full-time |
+| Data Analyst – Associate | Hyderabad | Full-time |
+| Frontend Developer – React | Pune | Full-time |
+| Full Stack Developer – Junior | Noida | Full-time |
+| Machine Learning Engineer | Hyderabad | Full-time |
+| QA Automation Engineer | Chennai | Full-time |
+| Cloud & DevOps Intern | Remote | Internship |
+
+These job listings are demonstration vacancies and are not associated with verified live recruitment opportunities.
+
+## Technology Stack
+
+| Component | Technology |
+|-----------|------------|
+| Frontend | React, TypeScript, HTML, CSS |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| Authentication | JWT |
+| Password Security | Argon2 |
+| API Architecture | REST API |
+| Resume Processing | pypdf |
+| Answer Evaluation | Cosine Similarity, Keyword Matching |
+| Data Visualization | React Charts, CSS |
+| API Documentation | Swagger UI |
+| Testing | Pytest, HTTPX |
+| Version Control | Git and GitHub |
+
+## Project Structure
+
+```text
 SmartHire/
-  README.md
-  .gitignore
-  backend/
-    setup_local.py
-    requirements.txt
-    requirements-dev.txt
-    app/                 FastAPI routes, DB, auth, scoring and PDF support
-    tests/               API regression tests
-  frontend/
-    package.json
-    package-lock.json
-    index.html
-    vite.config.ts
-    tsconfig*.json
-    .env.example
-    .oxlintrc.json
-    src/                 React portals, analytics, shared API client and CSS
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── database.py
+│   │   ├── schemas.py
+│   │   ├── security.py
+│   │   ├── auth_dependencies.py
+│   │   ├── auth_routes.py
+│   │   ├── candidate_routes.py
+│   │   ├── admin_routes.py
+│   │   ├── job_routes.py
+│   │   ├── resume_pdf.py
+│   │   ├── scoring.py
+│   │   └── status_service.py
+│   │
+│   ├── tests/
+│   │   └── test_backend.py
+│   │
+│   ├── setup_local.py
+│   ├── seed_realistic_jobs.py
+│   ├── requirements.txt
+│   └── requirements-dev.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── Admin.tsx
+│   │   ├── Candidate.tsx
+│   │   ├── Interviewer.tsx
+│   │   ├── Analytics.tsx
+│   │   ├── Auth.tsx
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── JobListings.tsx
+│   │   ├── JobListings.css
+│   │   ├── MeetPanel.tsx
+│   │   ├── api.ts
+│   │   ├── types.ts
+│   │   ├── ui.tsx
+│   │   └── main.tsx
+│   │
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.ts
+│
+├── .gitignore
+└── README.md
 ```
 
-`backend/.env`, `backend/smarthire.db`, `backend/data/Input_Data.json`, virtual environments and `frontend/node_modules` are generated locally and intentionally excluded from the archive.
+## Installation and Setup
 
-## Existing data migration
+### Prerequisites
 
-The uploaded database and seed files were not redistributed, to avoid embedding passwords, local secrets or applicant information. The original ZIP is unchanged. If you need your previous data, back up your original database and copy the **compatible** `backend/smarthire.db` into the new backend before starting. Run `setup_local.py` without `--demo` to create a new secret and initialize/migrate the schema. Do not copy old `.env` secrets or pre-upgrade DB backups indiscriminately. Existing valid Argon2 password hashes are preserved; the changed secret invalidates previous JWT sessions. The schema guard rejects incompatible legacy databases. Test migration on a copy before using valuable records.
+- Python 3.11 or above
+- Node.js 22.12+ or compatible Node.js 20.19+
+- npm
+- Git
+- VS Code or any preferred code editor
 
-## Verification
+### Step 1: Clone the Repository
 
-- Backend: **30 tests passed**. Includes registration, role-based authorization, candidate ownership, PDF upload and access control, assessment timing/resumption, job management, candidate-specific score data, saved application details and interview/final-decision workflows.
-- TypeScript: `tsc -b` passed using the supplied project's TypeScript and React dependencies in a temporary test directory; those dependencies are not packaged.
-- Fresh demo setup: executed successfully against an empty workspace with newly generated credentials.
-- Production Vite build and end-to-end browser smoke test are **not verified** here. The supplied frontend dependencies contain Windows-native bindings; a fresh npm install failed in the verification environment, and browser navigation was blocked by the environment. Run `npm ci`, `npm run build`, and the walkthrough above on your machine. Review `npm audit` before deployment; the original lockfile is retained, not security-audited in this run.
+```bash
+git clone https://github.com/bhuprndra/SmartHire.git
+cd SmartHire
+```
 
-To rerun the backend tests:
+### Step 2: Backend Setup
 
-```powershell
+```bash
 cd backend
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Important limitations
+Install the required dependencies:
 
-The existing scoring mechanism is a transparent lexical baseline (keyword coverage and reference-answer similarity), not a validated AI hiring model or an LLM. Automated scores and browser activity indicators should be reviewed by a human; they are not reliable proof of ability or misconduct. The project is for local development/demo use. Production deployment needs HTTPS, rate limiting, hardened session handling, secure secret storage, restricted/removed debug routes, access/privacy review and validated hiring criteria. Google Meet links are manually entered, not generated automatically. Scanned PDFs require separate OCR support, which is not included.
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Admin portal troubleshooting
+Initialize the database and generate demo accounts:
 
-The fresh demo username is `demo_admin`, not the original `admin1`. Use the generated password printed by setup or stored in your local `backend/data/Input_Data.json`. To recover an existing admin account, stop Uvicorn and run `python setup_local.py --reset-admin demo_admin` from `backend` (or substitute your actual admin username). Choose a password of at least 12 characters and confirm it. If the account does not exist, use `python setup_local.py --create-admin admin1` instead. Neither command deletes applications or the database. Use the virtual environment's Python if applicable. Restart the backend and frontend, sign out of any previous session and sign in with the new credentials. If still blocked, check `/health` on port 8000, the frontend error banner, and the browser console. The admin dashboard now loads sections independently and names failed API requests; invalid saved application JSON no longer crashes the application review. Browser storage failures no longer prevent login in memory. The admin login regression test exercises all seven admin endpoints using a genuine login token. Live browser verification remains blocked by the environment.
+```bash
+python setup_local.py --demo
+```
+
+Add realistic job listings and technical assessment questions:
+
+```bash
+python seed_realistic_jobs.py
+```
+
+Start the backend server:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The backend will run at:
+
+```text
+http://127.0.0.1:8000
+```
+
+### Step 3: Frontend Setup
+
+Open a new terminal from the main project directory.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+The frontend will normally run at:
+
+```text
+http://localhost:5173
+```
+
+Windows PowerShell users can use `npm.cmd` if npm script execution is restricted.
+
+## API Documentation
+
+FastAPI provides interactive API documentation for testing and exploring backend endpoints.
+
+| Service | URL |
+|---------|-----|
+| Backend API | http://127.0.0.1:8000 |
+| Swagger UI | http://127.0.0.1:8000/docs |
+| ReDoc | http://127.0.0.1:8000/redoc |
+| Health Check | http://127.0.0.1:8000/health |
+| Frontend | http://localhost:5173 |
+
+## Demo Accounts
+
+| Username | Role |
+|----------|------|
+| demo_admin | Administrator |
+| demo_candidate | Candidate |
+| demo_candidate2 | Candidate |
+| demo_interviewer | Interviewer |
+
+Passwords are securely generated and displayed in the terminal during initial setup.
+
+To reset an existing administrator password:
+
+```bash
+python setup_local.py --reset-admin demo_admin
+```
+
+To create a new administrator:
+
+```bash
+python setup_local.py --create-admin admin1
+```
+
+Run these commands from the backend directory.
+
+## Testing
+
+Install development dependencies:
+
+```bash
+cd backend
+python -m pip install -r requirements-dev.txt
+```
+
+Execute backend tests:
+
+```bash
+python -m pytest -v
+```
+
+### Test Results
+
+| Testing Component | Status |
+|-------------------|--------|
+| Backend Regression Tests | 30/30 Passed |
+| Authentication | Passed |
+| Role-Based Authorization | Passed |
+| Candidate Data Isolation | Passed |
+| Database Initialization | Passed |
+| Assessment Resumption | Passed |
+| Admin API Endpoints | Passed |
+| TypeScript Compilation | Passed |
+| Browser End-to-End Testing | Pending Verification |
+| Production Frontend Build | Pending Verification |
+
+## Security Features
+
+- JWT-based authentication
+- Secure password hashing using Argon2
+- Role-based access control
+- Candidate-specific data authorization
+- Backend input validation
+- Environment-based secret management
+- Protected API endpoints
+- Recruitment audit logging
+
+Sensitive credentials, uploaded resumes, environment files, and local database files should not be committed to version control.
+
+## Future Enhancements
+
+- Semantic resume matching using NLP and embeddings
+- LLM-based technical assessment evaluation
+- AI-powered interview question generation
+- OCR support for scanned resumes
+- Automated email notifications
+- Calendar and meeting integration
+- PostgreSQL database integration
+- Downloadable recruitment analytics reports
+- Docker-based deployment
+- Automated CI/CD pipeline
+- Cloud deployment
+- Advanced recruitment recommendations
+
+## Limitations
+
+- Resume screening currently relies on keyword-based matching.
+- Technical assessment evaluation uses lexical similarity and rubric coverage.
+- Scanned PDF resumes require OCR, which is not currently implemented.
+- Interview meeting links are managed manually.
+- Automated scores require human review before final hiring decisions.
+- Additional security testing is required before production deployment.
+
+## Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push the branch.
+5. Open a pull request.
+
+## Author
+
+**Bhupendra Rai**
+
+- GitHub: [bhuprndra](https://github.com/bhuprndra)
+- Project Repository: [SmartHire](https://github.com/bhuprndra/SmartHire)
+
+---
+
+If you find this project useful, consider giving the repository a star.
+
+**SmartHire — Simplifying Recruitment Through Technology.**
