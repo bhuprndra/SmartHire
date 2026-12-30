@@ -1,0 +1,144 @@
+{
+  "users": [
+    {
+      "username": "demo_admin",
+      "role": "admin",
+      "password": "tAUPna-__Hjk9Cm6KR_l"
+    },
+    {
+      "username": "demo_interviewer",
+      "role": "interviewer",
+      "password": "5fYn1MZFxszYxk2iHD3H"
+    },
+    {
+      "username": "demo_candidate",
+      "role": "candidate",
+      "password": "ltZmOpDkdo9tftL-76Sv"
+    },
+    {
+      "username": "demo_candidate2",
+      "role": "candidate",
+      "password": "A2xgTCkztTzLQXvDU69J"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "demo-c1",
+      "user": "demo_candidate",
+      "name": "Demo Candidate One",
+      "email": "one@example.invalid",
+      "applied_jd": "demo-python",
+      "experience_years": 2,
+      "education": "MCA",
+      "location": "Demo city",
+      "profile_type": "demo",
+      "resume": "Python SQL FastAPI projects"
+    },
+    {
+      "id": "demo-c2",
+      "user": "demo_candidate2",
+      "name": "Demo Candidate Two",
+      "email": "two@example.invalid",
+      "applied_jd": "demo-data",
+      "experience_years": 0,
+      "education": "BSc",
+      "location": "Demo city",
+      "profile_type": "demo",
+      "resume": "Excel and basic SQL"
+    }
+  ],
+  "job_descriptions": [
+    {
+      "id": "demo-python",
+      "title": "Python Developer",
+      "must_have": [
+        "Python",
+        "SQL"
+      ],
+      "nice_to_have": [
+        "FastAPI"
+      ],
+      "experience_years": 1,
+      "location": "Remote",
+      "education": "",
+      "weights": {
+        "resume": 0.6,
+        "qa": 0.4
+      },
+      "pass_threshold": 70,
+      "confidence_cutoff": 0.6,
+      "summary": "Synthetic demonstration job. Replace or close it for real recruiting."
+    },
+    {
+      "id": "demo-data",
+      "title": "Data Analyst",
+      "must_have": [
+        "Python",
+        "SQL"
+      ],
+      "nice_to_have": [
+        "Pandas"
+      ],
+      "experience_years": 0,
+      "location": "Remote",
+      "education": "",
+      "weights": {
+        "resume": 0.6,
+        "qa": 0.4
+      },
+      "pass_threshold": 70,
+      "confidence_cutoff": 0.6,
+      "summary": "Synthetic demonstration job. Replace or close it for real recruiting."
+    }
+  ],
+  "questions": [
+    {
+      "id": "demo-python-q1",
+      "jd_id": "demo-python",
+      "text": "What is a Python list?",
+      "reference_answer": "A list is a mutable ordered collection.",
+      "rubric": {
+        "score_5": [
+          "mutable",
+          "ordered collection"
+        ]
+      }
+    },
+    {
+      "id": "demo-python-q2",
+      "jd_id": "demo-python",
+      "text": "What is a SQL JOIN?",
+      "reference_answer": "A JOIN combines rows from related tables.",
+      "rubric": {
+        "score_5": [
+          "rows",
+          "tables"
+        ]
+      }
+    },
+    {
+      "id": "demo-data-q1",
+      "jd_id": "demo-data",
+      "text": "What is a Python list?",
+      "reference_answer": "A list is a mutable ordered collection.",
+      "rubric": {
+        "score_5": [
+          "mutable",
+          "ordered collection"
+        ]
+      }
+    },
+    {
+      "id": "demo-data-q2",
+      "jd_id": "demo-data",
+      "text": "What is a SQL JOIN?",
+      "reference_answer": "A JOIN combines rows from related tables.",
+      "rubric": {
+        "score_5": [
+          "rows",
+          "tables"
+        ]
+      }
+    }
+  ]
+}
