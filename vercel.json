@@ -1,0 +1,15 @@
+{
+  "$schema": "https://vercel.sh",
+  "services": [
+    {
+      "name": "frontend",
+      "src": "frontend",
+      "routePrefix": "/"
+    },
+    {
+      "name": "backend",
+      "src": "backend",
+      "routePrefix": "/api"
+    }
+  ]
+}
