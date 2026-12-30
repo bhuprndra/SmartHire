@@ -1,0 +1,35 @@
+name: Deploy SmartHire (optional)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify CI passed for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          result=$(gh run list --workflow ci.yml --commit "$COMMIT" --limit 10 --json conclusion --jq '[.[] | select(.conclusion == "success")] | length')
+          test "$result" -gt 0
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Deploy tested commit on configured server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          ssh -o BatchMode=yes "$USER@$HOST" "cd ~/SmartHire && git fetch origin && git checkout --detach '$COMMIT' && docker compose up -d --build --wait"
